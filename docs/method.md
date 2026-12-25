@@ -58,7 +58,7 @@ python fuse.py
 
 ## 4. 정적 지도와 Nav2 장애물 경로
 
-[nvblox 융합](../pipeline/hallway-person-mask/fuse.py)으로 저장한 정적 지도는 4,258개 TSDF 블록을 포함했습니다. 추출한 표면은 정점 153,279개, 삼각형 220,320개입니다. [결과](../data/fusion-summary.json)의 좌표는 단안 복원의 상대 단위입니다. 영상 속 3D 비교는 프레임 249~253의 깊이를 각 실험의 추정 자세로 역투영한 국소 점군입니다.
+[nvblox 융합](../pipeline/hallway-person-mask/fuse.py)으로 저장한 정적 지도는 4,258개 TSDF 블록을 포함했습니다. 추출한 표면은 정점 153,279개, 삼각형 220,320개입니다. [결과](../data/fusion-summary.json)의 좌표는 단안 복원의 상대 단위입니다. [1인칭 RGB 점군 비교](../assets/rgb-pointcloud-comparison.mp4)는 마스킹 전후의 복원 결과를 같은 시점에서 보여 줍니다.
 
 [Nav2 입력](../pipeline/hallway-navigation/hallway_frames.py)은 사람을 포함한 기존 복원의 깊이를 사용했습니다. 두 복원 모두에서 유효한 비인물 영역의 깊이 비율 중앙값으로 프레임별 크기를 맞추고, 마스킹 복원에서 얻은 카메라 자세를 사용했습니다. 깊이 관측을 점군으로 변환해 Nav2에 전달하고 정적 지도 파일의 해시를 재생 전후로 비교했습니다.
 

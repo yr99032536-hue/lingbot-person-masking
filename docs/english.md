@@ -1,10 +1,20 @@
 # Person masking for visual mapping and navigation
 
-[한국어](../README.md) · [28-second demo](../assets/demo.mp4) · [Download MP4](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.0/demo.mp4) · [Per-frame measurements](../data/frames.csv)
+[한국어](../README.md) · [Hallway video](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4) · [First-person RGB point clouds](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4) · [Per-frame measurements](../data/frames.csv)
 
 A person walking down a hallway should stay visible to a moving robot without becoming a permanent wall in its map. This experiment separates the static reconstruction path from the local obstacle path using **348 frames of a recorded monocular hallway clip** at 5 Hz.
 
-[![Orange indicates valid depth inside the person mask. The right view excludes that region.](../assets/preview.gif)](../assets/demo.mp4)
+### Original hallway comparison · December 7
+
+[![Side-by-side hallway replay with person masks on the right](../assets/preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4)
+
+[Download the full 69.6-second recording at 5 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4). Watch 00:46–00:52. Teal dots show a subset of valid depth samples. The right-hand panel highlights the detected person in pink and excludes those samples.
+
+### First-person RGB point clouds · December 9
+
+[![The same hallway viewed with and without person masking at 47 seconds](../assets/pointcloud-preview.png)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
+
+[Download the full 69.6-second comparison at 15 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4). Compare the person's silhouette on the left with the same part of the corridor on the right at 00:47. Both MP4s are unchanged experiment exports. Only the README previews were extracted from them.
 
 ## Static reconstruction
 
@@ -17,8 +27,6 @@ A person walking down a hallway should stay visible to a moving robot without be
 | Valid depth samples inside the padded mask | 342,762 | **0** |
 | Valid depth samples across all frames | 21,684,242 | 21,168,744 |
 | Masked patches, deduplicated across windows | 0 | 10,596 |
-
-![Five-frame point clouds backprojected using each run's estimated poses](../assets/points.png)
 
 Zero retained samples verifies exclusion within the detected mask. It does not measure segmentation recall. After similarity alignment, the median camera position difference was 0.293% of the baseline trajectory bounding-box diagonal. There was no ground-truth trajectory.
 
@@ -36,4 +44,4 @@ python reproduce.py
 python -m unittest discover -s tests -v
 ```
 
-The script recomputes counts from packed binary masks and validity maps and checks the 28 recorded cell costs. Install PyTorch to run the additional overlapping-window hook test. The repository includes [integration scripts](../pipeline/) and [experiment notes](method.md). Raw camera images, full maps and model weights are excluded.
+The script recomputes counts from packed binary masks and validity maps and checks the 28 recorded cell costs. Install PyTorch to run the additional overlapping-window hook test. The repository includes [integration scripts](../pipeline/) and [experiment notes](method.md). The separate source recording, full map files and model weights are excluded.
