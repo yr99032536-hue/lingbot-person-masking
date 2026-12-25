@@ -1,20 +1,30 @@
 # Person masking for visual mapping and navigation
 
-[한국어](../README.md) · [Hallway video](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4) · [First-person RGB point clouds](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4) · [Per-frame measurements](../data/frames.csv)
+[한국어](../README.md) · [All recordings](https://github.com/yr99032536-hue/lingbot-person-masking/releases/tag/v1.1) · [Per-frame measurements](../data/frames.csv)
 
-A person walking down a hallway should stay visible to a moving robot without becoming a permanent wall in its map. This experiment separates the static reconstruction path from the local obstacle path using **348 frames of a recorded monocular hallway clip** at 5 Hz.
+## 1. Does the pedestrian remain in the 3D map?
 
-### Original hallway comparison · December 7
+**Look down the center of the hallway at 00:47.** The baseline RGB point cloud on the left retains the outline of a head and torso. The masked reconstruction on the right shows the corridor floor where the person stood.
+
+[![Two registered RGB point clouds viewed along the same camera path](../assets/pointcloud-preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
+
+[**Full RViz comparison · 69.6 s**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4) · [High-bitrate original · 234 MB](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-original.mp4) · [Still at 00:47](../assets/pointcloud-preview.png)
+
+The [point cloud export](../data/pointcloud-summary.json) sampled every second row and column of each depth frame. Valid samples inside the padded person mask dropped from **86,095 to 0** before voxel filtering. This measures the detected region. People missed by the detector could still appear elsewhere in the map.
+
+## 2. Fused map after masking
+
+[![First-person replay of the fused mesh at the same location](../assets/mesh-preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/masked-map-rviz.mp4)
+
+[**Full RViz mesh replay · 69.5 s**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/masked-map-rviz.mp4). This view follows the camera path through the surface extracted from nvblox. Gaps in the mesh indicate missing observations and do not establish free space.
+
+## 3. Hallway recording and depth samples
 
 [![Side-by-side hallway replay with person masks on the right](../assets/preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4)
 
 [Download the full 69.6-second recording at 5 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4). Watch 00:46–00:52. Teal dots show a subset of valid depth samples. The right-hand panel highlights the detected person in pink and excludes those samples.
 
-### First-person RGB point clouds · December 9
-
-[![The same hallway viewed with and without person masking at 47 seconds](../assets/pointcloud-preview.png)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
-
-[Download the full 69.6-second comparison at 15 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4). Compare the person's silhouette on the left with the same part of the corridor on the right at 00:47. Both MP4s are unchanged experiment exports. Only the README previews were extracted from them.
+All four MP4 files are the original experiment exports. The GIFs are short excerpts.
 
 ## Static reconstruction
 

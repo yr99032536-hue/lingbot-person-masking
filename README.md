@@ -2,27 +2,33 @@
 
 **LingBot-Map · PeopleSemSegNet · nvblox · ROS 2 Nav2**　[English](docs/english.md) · [구현과 재현](docs/method.md)
 
-[**① 복도 촬영 영상에서 마스킹 전후 비교**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4)　·　[**② 1인칭 RGB 점군 전후 비교**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
+## 1. 복도를 지나간 사람이 3D 지도에 남았을까?
 
-복도를 걷던 사람이 떠난 뒤에도 지도에 사람 모양의 벽이 남을 수 있습니다. 이 실험에서는 정적 지도를 만들 때 사람을 제외하고 주행용 장애물 레이어에는 사람을 포함했습니다.
+**00:47에 통로 중앙을 보세요.** 왼쪽은 사람의 머리와 몸통 모양이 점군에 남아 있습니다. 오른쪽은 같은 복도를 사람 마스크로 처리한 결과입니다. 앞쪽의 사람 형상이 사라지고 그 뒤로 이어지는 복도 바닥이 보입니다.
 
-### 1. 실제 복도 촬영 화면에서 마스킹 전후 비교
+[![실험 당시 RViz에서 같은 경로로 본 두 RGB 점군 지도. 왼쪽은 기본 복원, 오른쪽은 마스킹 적용.](assets/pointcloud-preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
+
+[**RGB 점군 전후 영상 · 69.6초**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4) · [고화질 원본 · 234 MB](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-original.mp4) · [47초 정지 화면](assets/pointcloud-preview.png)
+
+두 지도를 카메라 경로에 맞춰 정렬하고 같은 시점에서 비교했습니다. [점군 생성 기록](data/pointcloud-summary.json)에서 사람 마스크 안의 유효 깊이 표본은 **86,095개에서 0개**로 줄었습니다. 이 값은 점군을 만들 때 두 픽셀 간격으로 뽑은 표본을 센 결과입니다. 검출기가 놓친 사람이 지도에 남았는지는 이 수치만으로 판단할 수 없습니다.
+
+## 2. 마스킹 후 완성한 3D 지도
+
+[![47초 전후, nvblox로 융합한 3D 표면을 RViz에서 따라가는 장면](assets/mesh-preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/masked-map-rviz.mp4)
+
+[**RViz 1인칭 지도 영상 전체 · 69.5초**](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/masked-map-rviz.mp4) · [저장소 파일](assets/masked-map-rviz.mp4)
+
+nvblox로 깊이와 색상을 누적한 뒤 추출한 삼각형 메시를 따라갑니다. 같은 구간에서 통로 중앙에 사람 모양의 표면이 남았는지 살펴볼 수 있습니다. 복도 끝의 검은 부분처럼 관측이 부족한 곳은 비어 보입니다. 이런 공백만으로 로봇이 지나갈 수 있다고 판단하지 않습니다.
+
+## 3. 같은 시각의 복도 촬영 영상
 
 [![실제 복도에서 사람이 카메라 쪽으로 걸어오는 장면. 왼쪽은 기본 복원, 오른쪽은 사람 마스크 적용](assets/preview.gif)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4)
 
 [12월 7일 비교 영상 전체 다운로드 · 69.6초 · 5 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/mask-comparison.mp4) · [저장소 파일](assets/mask-comparison.mp4)
 
-같은 스마트폰 영상 348장을 좌우에 나란히 놓았습니다. **00:46~00:52**에 사람이 카메라 쪽으로 걸어옵니다. 왼쪽에서는 사람 위에도 청록색 점이 찍히고, 오른쪽에서는 분홍색으로 표시된 사람 영역의 점이 빠집니다. 청록색 점은 깊이 지도에 사용할 수 있는 표본 중 일부입니다.
+스마트폰으로 촬영한 348프레임을 같은 시각에 맞춰 비교했습니다. **00:46~00:52**에 사람이 카메라 쪽으로 걸어옵니다. 왼쪽에서는 사람 위에도 청록색 점이 찍히고, 오른쪽에서는 분홍색으로 표시된 사람 영역의 점이 빠집니다. 청록색 점은 깊이 지도에 사용할 수 있는 표본 중 일부입니다.
 
-### 2. 1인칭 RGB 점군에서 사람의 흔적 비교
-
-[![복도 3D 점군을 같은 시점에서 비교한 47초 장면. 왼쪽에 남은 사람 모양이 오른쪽에서는 사라진다.](assets/pointcloud-preview.png)](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4)
-
-[12월 9일 RGB 점군 비교 영상 전체 다운로드 · 69.6초 · 15 fps](https://github.com/yr99032536-hue/lingbot-person-masking/releases/download/v1.1/rgb-pointcloud-comparison.mp4) · [저장소 파일](assets/rgb-pointcloud-comparison.mp4)
-
-**00:47**에서 왼쪽 통로에 남은 사람 모양의 점군과 오른쪽의 같은 위치를 비교할 수 있습니다. 사람이 가렸던 배경까지 복원됐다는 뜻은 아닙니다.
-
-두 MP4는 실험 당시 저장한 비교 영상 그대로입니다. 미리보기만 해당 영상에서 추출했습니다. [파일 확인용 SHA-256](assets/SHA256SUMS)
+[실험 영상 4개와 SHA-256 확인](https://github.com/yr99032536-hue/lingbot-person-masking/releases/tag/v1.1) · MP4는 실험 당시 저장한 파일 그대로이며, 위 GIF는 각 영상의 일부입니다.
 
 ## 사람이 지도에 남지 않도록 어디에서 가렸나
 

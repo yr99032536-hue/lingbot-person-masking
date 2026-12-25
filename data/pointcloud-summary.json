@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "points": 515270,
+    "depth_samples": 5462865,
+    "person_region_samples": 86095
+  },
+  "masked": {
+    "points": 498011,
+    "depth_samples": 5333470,
+    "person_region_samples": 0
+  },
+  "voxel_relative_units": 0.018,
+  "baseline_to_masked_scale": 1.013990731866282,
+  "aligned_camera_median_difference": 0.01760946091796092
+}
