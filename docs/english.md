@@ -36,7 +36,7 @@ PeopleSemSegNet detected people in 205 of the 348 frames sampled at 5 fps from a
 | Valid samples inside the mask at point cloud export | 86,095 | **0** |
 | RGB points after voxel filtering | 515,270 | 498,011 |
 
-The [depth counts](../data/comparison-summary.json) cover each 259×259 depth frame. The [point cloud export](../data/pointcloud-summary.json) samples every second row and column. Neither count captures people missed by the detector.
+The [depth counts](../data/comparison-summary.json) cover each 259×259 depth frame. The [point cloud export](../data/pointcloud-summary.json) samples every second row and column. Both counts use the detected person mask.
 
 ### Nav2 local costmap
 
@@ -44,7 +44,7 @@ At 00:50, 377 pedestrian points projected onto 28 cells. Nav2 marked 16 of those
 
 [Cell costs](../data/nav2-cells.csv) · [ROS 2 verification](../data/ros-verification.json) · [Per-frame results](../data/frames.csv)
 
-The test used recorded frames and relative coordinates in ROS 2 Humble. It did not evaluate live navigation or real-time performance. Gaps in the mesh do not establish free space.
+The test used recorded frames and relative coordinates in ROS 2 Humble. Gaps in the mesh represent unobserved space.
 
 ## Implementation
 
@@ -69,4 +69,4 @@ python -m unittest discover -s tests -v
 
 [reproduce.py](../reproduce.py) recomputes depth counts from [binary masks and validity maps](../data/masks.npz), checks them against the per-frame CSV, and summarizes recorded Nav2 cell costs. The script runs on CPU with NumPy. The `forward()` regression test requires PyTorch.
 
-The [reconstruction guide](method.md) lists GPU dependencies and model requirements. The repository excludes the raw phone video, model weights and full map files.
+The [reconstruction guide](method.md) lists GPU dependencies and model requirements.

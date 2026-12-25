@@ -12,7 +12,7 @@ python reproduce.py
 python -m unittest discover -s tests -v
 ```
 
-[이진 자료](../data/masks.npz)는 NumPy `packbits`로 마지막 축을 압축했습니다. `person`과 `padded`의 원래 크기는 각 348×518×518입니다. `baseline`과 `masked`는 348×259×259의 깊이 유효성 배열입니다. 후자는 각각 기존 복원과 마스킹 복원의 기록으로, 원본 색상이나 깊이값을 담고 있지 않습니다.
+[이진 자료](../data/masks.npz)는 NumPy `packbits`로 마지막 축을 압축했습니다. `person`과 `padded`의 원래 크기는 각 348×518×518입니다. `baseline`과 `masked`는 348×259×259의 깊이 유효성 배열입니다. 두 배열은 각 픽셀의 깊이가 유효한지만 기록합니다.
 
 | 계산 | 기준 |
 |---|---|
@@ -23,11 +23,11 @@ python -m unittest discover -s tests -v
 | nvblox 입력 | 높이와 너비를 4의 배수로 맞춘 왼쪽 위 256×256에서 유효 표본 집계 |
 | Nav2의 50초 대조 | 사람 점이 투영된 28칸에서 비용 99 이상인 칸을 입력별로 집계 |
 
-[프레임별 기록](../data/frames.csv)과 348장의 마스크를 대조합니다. 궤적 차이 통계는 저장된 프레임별 정렬 결과에서, Nav2 통계는 [28개 셀의 비용](../data/nav2-cells.csv)과 기록된 겹침 수에서 다시 집계합니다. 이 명령은 신경망과 ROS를 실행하지 않습니다.
+[프레임별 기록](../data/frames.csv)과 348장의 마스크를 대조합니다. 궤적 차이 통계는 저장된 프레임별 정렬 결과에서, Nav2 통계는 [28개 셀의 비용](../data/nav2-cells.csv)과 기록된 겹침 수에서 다시 집계합니다.
 
 ### RGB 점군 영상과 융합 지도 영상의 차이
 
-[점군 영상](../assets/rgb-pointcloud-comparison.mp4)은 각 깊이 영상의 행과 열을 두 픽셀 간격으로 추출해 색상과 깊이를 읽어 3D로 역투영한 결과입니다. 두 카메라 궤적의 위치를 이용해 회전·이동·크기를 맞춘 뒤 한 변이 상대 단위 0.018인 복셀마다 신뢰도가 가장 높은 점 하나를 남겼습니다.
+[점군 영상](../assets/rgb-pointcloud-comparison.mp4)은 각 깊이 영상의 행과 열에서 두 픽셀 간격으로 색상과 깊이를 읽어 3D로 역투영한 결과입니다. 두 카메라 궤적의 위치를 이용해 회전·이동·크기를 맞춘 뒤 한 변이 상대 단위 0.018인 복셀마다 신뢰도가 가장 높은 점 하나를 남겼습니다.
 
 | [점군 생성 기록](../data/pointcloud-summary.json) | 기본 복원 | 마스킹 적용 |
 |---|---:|---:|
@@ -49,7 +49,7 @@ DINOv2에서 마스크 토큰은 사람 패치의 영상 특징을 대신합니�
 
 ## 3. 자신의 영상으로 전체 복원하기
 
-아래 단계는 별도 모델과 GPU 환경을 사용하는 실험 코드입니다. 원본 복도 영상, 모델 가중치, 정적 지도는 저장소에 포함하지 않았습니다. 실험에는 [LingBot-Map 해당 커밋](https://github.com/robbyant/lingbot-map/tree/d35a78c3c90c80fee3bbbdb2935911d48a9fe480), PyTorch CUDA BF16, OpenCV, ONNX Runtime, Open3D, nvblox_torch 0.0.10.dev1+cu12ubuntu22를 사용했습니다. 결과 기록에 사용한 [분할 모델 식별자와 해시](../data/person-mask-summary.json)를 확인할 수 있습니다.
+아래 단계는 별도 모델과 GPU 환경을 사용하는 실험 코드입니다. 입력 영상과 모델 가중치를 별도로 준비합니다. 실험에는 [LingBot-Map 해당 커밋](https://github.com/robbyant/lingbot-map/tree/d35a78c3c90c80fee3bbbdb2935911d48a9fe480), PyTorch CUDA BF16, OpenCV, ONNX Runtime, Open3D, nvblox_torch 0.0.10.dev1+cu12ubuntu22를 사용했습니다. 결과 기록에 사용한 [분할 모델 식별자와 해시](../data/person-mask-summary.json)를 확인할 수 있습니다.
 
 아래 예시는 저장소 루트에서 시작합니다. `VIDEO`에 영상 파일, `LINGBOT_ROOT`에 공식 저장소 경로, `CHECKPOINT`에 LingBot-Map 가중치, `SEGMENTER`에 NVIDIA PeopleSemSegNet ShuffleSeg v1.0.1 ONNX 파일의 절대 경로를 지정합니다. 모델별 사용 조건을 확인한 뒤 해당 프로젝트의 환경을 준비합니다. 작업 경로는 실행별로 분리해 기존 출력이 덮어써지지 않게 합니다.
 
@@ -78,7 +78,7 @@ python fuse.py
 
 - [50초 대조 시험](../pipeline/hallway-navigation/verify_nav.py)은 프레임 250에서 높이 범위에 들어오는 사람 점 377개를 28칸으로 투영했습니다. 사람 깊이를 제외해도 16칸은 다른 점과 겹쳐 장애물로 남았습니다. 이 비교는 해당 칸의 점유 여부만 측정합니다.
 - [전체 재생](../pipeline/hallway-navigation/replay_nav.py)에서는 348장 중 177장에서 한 칸 이상이 사람 투영 위치와 겹쳤습니다. 검출 여부와 높이·거리 필터를 통과한 점의 투영 여부는 서로 다른 지표입니다.
-- [재관측 대조](../data/ros-verification.json)는 별도 통제 실험에서 더 먼 배경을 관측한 뒤 기존 장애물 셀의 비용이 100에서 0으로 낮아졌습니다. 자연 영상에서 모든 보행자의 흔적이 사라졌음을 보장하지 않습니다.
+- [재관측 대조](../data/ros-verification.json)는 더 먼 배경을 다시 관측하는 통제 실험입니다. 기존 장애물 셀의 비용은 100에서 0으로 낮아졌습니다.
 
 저장된 재생 코드는 ROS 2 Humble과 Nav2의 격리된 로컬 코스트맵을 대상으로 합니다. `replay.sh probe`와 `replay.sh full`은 원래 복도 시퀀스의 프레임 번호와 좌표 범위를 가정합니다. 다른 영상은 프레임 250, 투영 영역, 높이 범위, 그리드와 판단 기준을 장면에 맞게 조정해야 합니다. 실물 구동 명령을 보내지 않습니다.
 
