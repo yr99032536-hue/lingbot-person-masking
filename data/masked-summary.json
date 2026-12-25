@@ -1,0 +1,9 @@
+{
+  "frames": 348,
+  "seconds": 72.87588834762573,
+  "gpu_peak_gb": 7.14119168,
+  "masked_input_frames": 205,
+  "unique_masked_patches": 10596,
+  "masked_patches_including_overlap": 13826,
+  "pixels_removed_from_fusion": 364640
+}

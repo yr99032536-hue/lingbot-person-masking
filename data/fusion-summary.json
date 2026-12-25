@@ -1,0 +1,11 @@
+{
+  "nvblox": "0.0.10.dev1+cu12ubuntu22",
+  "frames": 348,
+  "valid_depth_samples": 20660302,
+  "person_pixels_excluded": 355394,
+  "tsdf_blocks": 4258,
+  "vertices": 153279,
+  "triangles": 220320,
+  "observed_esdf_samples": 3006,
+  "units": "relative scale"
+}

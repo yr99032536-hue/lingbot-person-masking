@@ -1,0 +1,19 @@
+{
+  "model": "NVIDIA PeopleSemSegNet ShuffleSeg deployable_shuffleseg_unet_onnx_v1.0.1",
+  "model_sha256": "dd8bde548beab4bbde2f5441a27e8600ff691f77c1e671b50c21dbafb5a193ed",
+  "input_frames": 348,
+  "fps": 5,
+  "person_frames": 205,
+  "pixels": 1166598,
+  "padded_pixels": 1459780,
+  "sample_frames": [
+    80,
+    235,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261
+  ]
+}

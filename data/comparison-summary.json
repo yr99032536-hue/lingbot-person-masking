@@ -1,0 +1,12 @@
+{
+  "frames": 348,
+  "source_fps": 5,
+  "frames_with_person_class": 205,
+  "baseline_valid_samples_under_mask": 342762,
+  "masked_valid_samples_under_mask": 0,
+  "baseline_valid_samples": 21684242,
+  "masked_valid_samples": 21168744,
+  "trajectory_alignment_scale": 0.9860439243144417,
+  "relative_trajectory_median_percent": 0.2930234391838282,
+  "relative_trajectory_p95_percent": 0.7923749707029162
+}

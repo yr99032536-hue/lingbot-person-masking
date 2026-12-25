@@ -1,0 +1,40 @@
+# Isolated costmap only, using relative units from the recorded hallway.
+# In a calibrated robot Nav2 config, merge the depth_obstacles plugin and its
+# observation source into local_costmap. Retain the robot's footprint and TF.
+'/**':
+  ros__parameters:
+    use_sim_time: false
+    global_frame: lingbot_replay_map
+    robot_base_frame: lingbot_replay_base
+    rolling_window: false
+    width: 18
+    height: 18
+    resolution: 0.05
+    origin_x: -9.0
+    origin_y: -9.0
+    update_frequency: 10.0
+    publish_frequency: 10.0
+    always_send_full_costmap: true
+    track_unknown_space: false
+    robot_radius: 0.08
+    transform_tolerance: 0.35
+    plugins: ["depth_obstacles"]
+    depth_obstacles:
+      plugin: "nav2_costmap_2d::ObstacleLayer"
+      enabled: true
+      footprint_clearing_enabled: false
+      min_obstacle_height: -0.65
+      max_obstacle_height: 1.50
+      observation_sources: "depth_cloud"
+      depth_cloud:
+        topic: /lingbot/replay/obstacles
+        data_type: PointCloud2
+        min_obstacle_height: -0.65
+        max_obstacle_height: 1.50
+        obstacle_min_range: 0.15
+        obstacle_max_range: 4.0
+        raytrace_min_range: 0.15
+        raytrace_max_range: 4.0
+        observation_persistence: 0.0
+        marking: true
+        clearing: true

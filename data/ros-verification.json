@@ -1,0 +1,24 @@
+{
+  "ros_distro": "humble",
+  "nav2_plugin": "nav2_costmap_2d::ObstacleLayer",
+  "samples": {
+    "frame_250": {
+      "time_sec": 50.0,
+      "projected_person_points_in_height_band": 377,
+      "expected_person_grid_cells": 28,
+      "marked_masked_control": 16,
+      "marked_live": 28,
+      "newly_marked": 12,
+      "live_cloud_points": 7288,
+      "masked_control_cloud_points": 6856
+    },
+    "controlled_ray_clear": {
+      "old_obstacle_cost_before": 100,
+      "old_obstacle_cost_after": 0,
+      "depth_before": 1.02,
+      "depth_after": 2.6,
+      "units": "preview model units"
+    }
+  },
+  "static_map_sha256_unchanged": "33c0119d19e6a31d58f4fcc100215f1e7c82dfe1d250039031f1cc0fcf25b2a6"
+}

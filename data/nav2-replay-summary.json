@@ -1,0 +1,8 @@
+{
+  "frames": 348,
+  "video_fps": 5,
+  "person_overlap_frames": 177,
+  "person_overlap_cells_at_50s": 28,
+  "max_person_overlap_cells": 59,
+  "static_map_sha256_unchanged": "33c0119d19e6a31d58f4fcc100215f1e7c82dfe1d250039031f1cc0fcf25b2a6"
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.env*
+*.onnx
+*.pt
+*.nvblx
+*.ply
+*.rgb
+pipeline/**/*.npz
+pipeline/**/*.png
+pipeline/**/*.json
+pipeline/**/*.log
